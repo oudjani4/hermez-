@@ -76,7 +76,17 @@ async function completeTask(userId, taskId) {
     return { ok: true, reward: task.reward };
 }
 
+const AD_REWARDS = { monetag_view_1: 5, monetag_view_2: 5, monetag_view_3: 5, monetag_view_4: 5 };
+const AD_COOLDOWN_MS = 12 * 60 * 60 * 1000;
+const ONE_TIME_REWARDS = { join_channel: 5 };
+
 async function claimAdReward(userId, code) {
+  if (ONE_TIME_REWARDS[code]) {
+    const { error: e1 } = await supabase.from('ad_claims').insert({ user_id: userId, code });
+    if (!e1) return { ok: true, reward: ONE_TIME_REWARDS[code] };
+    if (e1.code === '23505') return { ok: false, reason: 'already_completed' };
+    throw e1;
+  }
   const reward = AD_REWARDS[code];
   if (!reward) return { ok: false, reason: 'invalid_code' };
 
