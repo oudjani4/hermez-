@@ -1,3 +1,4 @@
+nohup: ignoring input
 hermez bot running
 /data/data/com.termux/files/home/hermez-bot/node_modules/telegraf/lib/core/network/client.js:315
             throw new error_1.default(data, { method, payload });
